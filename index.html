@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Light House - Authentication</title>
+    <!-- Google Fonts: Inter для сучасного вигляду -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome для іконок очей та Google -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="auth-container">
+        <!-- ЛІВА СЕКЦІЯ: Зображення (Маяк та море) -->
+        <div class="hero-section">
+            <div class="hero-overlay"></div>
+            <div class="hero-footer">
+                <p class="photo-credit">Photo by Lighthouse Travel</p>
+            </div>
+        </div>
+
+        <!-- ПРАВА СЕКЦІЯ: Форми -->
+        <div class="form-section">
+            <div class="form-wrapper">
+                
+                <!-- Логотип компанії -->
+                <div class="brand-logo">
+                    <div class="logo-icon">
+                        <i class="fa-solid fa-lighthouse"></i>
+                    </div>
+                    <span class="logo-text">Light House</span>
+                </div>
+
+                <!-- ================= ФОРМА ВХОДУ (SIGN IN) ================= -->
+                <div class="form-box active" id="signin-box">
+                    <h2 class="form-title">Nice to see you again</h2>
+                    <p class="form-subtitle">Welcome back! Please enter your details.</p>
+
+                    <form id="signin-form" novalidate>
+                        <div class="input-group">
+                            <label for="signin-email">Email or username</label>
+                            <input type="email" id="signin-email" placeholder="Enter your email or username" required>
+                            <span class="error-msg">Please enter a valid email</span>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="signin-password">Password</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="signin-password" placeholder="••••••••" required>
+                                <button type="button" class="toggle-password" aria-label="Toggle password visibility">
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
+                            </div>
+                            <span class="error-msg">Password is required</span>
+                        </div>
+
+                        <div class="form-actions">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="remember-me">
+                                <span class="checkmark"></span>
+                                Remember me
+                            </label>
+                            <a href="#" class="forgot-link">Forgot password?</a>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Sign in</button>
+
+                        <div class="divider">
+                            <span>or</span>
+                        </div>
+
+                        <button type="button" class="btn btn-google">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google">
+                            Sign in with Google
+                        </button>
+                    </form>
+
+                    <p class="switch-text">
+                        Don't have an account? <a href="#" id="to-signup">Sign up</a>
+                    </p>
+                </div>
+
+                <!-- ================= ФОРМА РЕЄСТРАЦІЇ (SIGN UP) ================= -->
+                <div class="form-box" id="signup-box">
+                    <h2 class="form-title">Create your account</h2>
+                    <p class="form-subtitle">Join us to start exploring the light.</p>
+
+                    <form id="signup-form" novalidate>
+                        <div class="input-group">
+                            <label for="signup-name">Full name</label>
+                            <input type="text" id="signup-name" placeholder="Enter your full name" required>
+                            <span class="error-msg">Name is required</span>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="signup-email">Email</label>
+                            <input type="email" id="signup-email" placeholder="Enter your email address" required>
+                            <span class="error-msg">Please enter a valid email</span>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="signup-password">Create password</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="signup-password" placeholder="Min. 8 characters" required>
+                                <button type="button" class="toggle-password">
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
+                            </div>
+                            <span class="error-msg">Password must be at least 8 characters</span>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="signup-confirm">Confirm password</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="signup-confirm" placeholder="Repeat your password" required>
+                                <button type="button" class="toggle-password">
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
+                            </div>
+                            <span class="error-msg">Passwords do not match</span>
+                        </div>
+
+                        <div class="form-actions">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="terms-agree" required>
+                                <span class="checkmark"></span>
+                                I agree to the <a href="#">Terms of Service</a> & <a href="#">Privacy Policy</a>
+                            </label>
+                            <span class="error-msg checkbox-error">You must agree to the terms</span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Create account</button>
+
+                        <div class="divider">
+                            <span>or</span>
+                        </div>
+
+                        <button type="button" class="btn btn-google">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google">
+                            Sign up with Google
+                        </button>
+                    </form>
+
+                    <p class="switch-text">
+                        Already have an account? <a href="#" id="to-signin">Sign in</a>
+                    </p>
+                </div>
+
+            </div>
+            <div class="form-footer">
+                © Light House 2026
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
