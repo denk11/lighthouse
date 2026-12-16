@@ -1,11 +1,9 @@
 document.addEventListener("DOMContentLoaded", () => {
-    // Елементи перемикання форм
     const signinBox = document.getElementById("signin-box");
     const signupBox = document.getElementById("signup-box");
     const toSignupBtn = document.getElementById("to-signup");
     const toSigninBtn = document.getElementById("to-signin");
 
-    // Перемикання на Sign Up
     toSignupBtn.addEventListener("click", (e) => {
         e.preventDefault();
         signinBox.classList.remove("active");
@@ -14,7 +12,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }, 150);
     });
 
-    // Перемикання на Sign In
     toSigninBtn.addEventListener("click", (e) => {
         e.preventDefault();
         signupBox.classList.remove("active");
@@ -23,7 +20,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }, 150);
     });
 
-    // Показ / Приховання пароля
     const toggleButtons = document.querySelectorAll(".toggle-password");
     toggleButtons.forEach(button => {
         button.addEventListener("click", () => {
@@ -39,9 +35,8 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // Валідація форми Sign In
     const signinForm = document.getElementById("signin-form");
-    signinForm.addEventListener("submit", (e) => {
+    signinForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         let isValid = true;
 
@@ -63,14 +58,25 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         if (isValid) {
-            alert("Вхід успішний!");
-            // Тут можна робити API-запит
+            try {
+                const response = await fetch("/api/login", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        email: emailInput.value,
+                        password: passwordInput.value
+                    })
+                });
+                const data = await response.json();
+                alert(data.message);
+            } catch (error) {
+                alert("Server connection error");
+            }
         }
     });
 
-    // Валідація форми Sign Up
     const signupForm = document.getElementById("signup-form");
-    signupForm.addEventListener("submit", (e) => {
+    signupForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         let isValid = true;
 
@@ -119,11 +125,27 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         if (isValid) {
-            alert("Акаунт створено успішно!");
+            try {
+                const response = await fetch("/api/signup", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        fullName: nameInput.value,
+                        email: emailInput.value,
+                        password: passwordInput.value
+                    })
+                });
+                const data = await response.json();
+                alert(data.message);
+                if (response.ok) {
+                    signupForm.reset();
+                }
+            } catch (error) {
+                alert("Server connection error");
+            }
         }
     });
 
-    // Допоміжні функції
     function validateEmail(email) {
         return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     }
